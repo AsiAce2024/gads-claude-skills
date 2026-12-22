@@ -68,6 +68,7 @@ from collections import Counter, defaultdict
 client = GoogleAdsClient.load_from_storage('C:/Users/Ace/google-ads.yaml')
 ga_service = client.get_service('GoogleAdsService')
 cid = '[CUSTOMER_ID]'  # Replace with actual CID
+# DURING has no 90-day option: replace [START_DATE] and [END_DATE] with YYYY-MM-DD dates
 
 query = """
     SELECT
@@ -81,7 +82,7 @@ query = """
         metrics.conversions,
         metrics.conversions_value
     FROM search_term_view
-    WHERE segments.date DURING LAST_90_DAYS
+    WHERE segments.date BETWEEN '[START_DATE]' AND '[END_DATE]'
       AND metrics.impressions > 0
     ORDER BY metrics.cost_micros DESC
 """
